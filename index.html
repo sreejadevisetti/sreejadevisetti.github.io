@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sreeja Devisetti — Software Engineer specializing in full-stack development, site reliability, and test automation.">
+  <title>Sreeja Devisetti | Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090817; --panel: #121127; --panel2: #191735; --text: #f3f0ff;
+      --muted: #aaa6c8; --line: rgba(174,151,255,.18); --accent: #a78bfa;
+      --accent2: #60a5fa; --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: radial-gradient(ellipse at 78% 5%, rgba(91,33,182,.17), transparent 34%), radial-gradient(ellipse at 8% 35%, rgba(37,99,235,.10), transparent 30%), var(--bg); color: var(--text); font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .mono, .eyebrow, .tag, .date { font-family: "DM Mono", monospace; }
+    .mono, .eyebrow { color: #b9a5ff; letter-spacing: .08em; text-transform: uppercase; font-size: .76rem; }
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: rgba(9,8,23,.88); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .navlinks a:hover { color: var(--text); }
+    .menu { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 9px; padding: 8px 12px; font: inherit; }
+    .hero { min-height: 680px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; padding-top: 70px; padding-bottom: 90px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font: 800 clamp(3.2rem, 7vw, 5.7rem)/1.03 Manrope, sans-serif; letter-spacing: -.07em; margin: 18px 0 22px; }
+    h1 .name { background: linear-gradient(100deg, #c4b5fd 5%, #8b5cf6 48%, #60a5fa 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 660px; color: var(--muted); font-size: 1.1rem; }
+    .hero-copy strong { color: var(--text); font-weight: 600; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 9px; padding: 12px 18px; font-weight: 700; font-size: .92rem; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .primary { color: #fff; background: linear-gradient(110deg, #7c3aed, #3b82f6); }
+    .primary:hover { color: #fff; background: linear-gradient(110deg, #8b5cf6, #60a5fa); }
+    .secondary { border: 1px solid var(--line); background: var(--panel); }
+    .hero-card { position: relative; padding: 28px; background: linear-gradient(145deg, #211943 0%, #15142f 52%, #10172e 100%); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 25px 80px rgba(0,0,0,.25); }
+    .hero-card:before { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; background: #8b5cf6; filter: blur(100px); opacity: .24; right: -30px; top: -40px; pointer-events: none; }
+    .terminal-top { display: flex; gap: 7px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #71819d; }
+    .terminal-label { margin-left: auto; color: var(--muted); font: .7rem "DM Mono"; }
+    .code { font: .87rem/2 "DM Mono", monospace; color: #c3cee5; padding-top: 16px; overflow-wrap: anywhere; }
+    .code .green { color: var(--accent); } .code .blue { color: var(--accent2); } .code .dim { color: #74829d; }
+    .quickfacts { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 22px; }
+    .fact { background: rgba(255,255,255,.035); padding: 14px; border-radius: 10px; border: 1px solid var(--line); }
+    .fact b { display: block; font: 700 1.35rem Manrope; color: var(--accent); }
+    .fact span { color: var(--muted); font-size: .78rem; }
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 38px; }
+    h2 { font: 800 clamp(2rem,4vw,3rem)/1.1 Manrope; letter-spacing: -.055em; margin: 10px 0 0; }
+    .section-intro { max-width: 460px; color: var(--muted); margin: 0; }
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item { display: grid; grid-template-columns: 210px 1fr; gap: 28px; padding: 26px; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; }
+    .date { color: var(--accent); font-size: .78rem; padding-top: 5px; }
+    .timeline-item h3, .project h3 { font: 700 1.15rem Manrope; margin: 0 0 5px; }
+    .company { color: var(--accent2); font-size: .9rem; margin-bottom: 12px; }
+    .timeline-item p, .project p { color: var(--muted); margin: 0; }
+    .project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 27px; display: flex; flex-direction: column; min-height: 300px; transition: transform .2s, border-color .2s; }
+    .project:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.62); box-shadow: 0 16px 40px rgba(91,33,182,.12); }
+    .project-num { font: .75rem "DM Mono"; color: var(--accent); margin-bottom: 28px; }
+    .project p { margin: 12px 0 20px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .tag { font-size: .7rem; color: #c4d0e8; background: rgba(139,92,246,.13); border: 1px solid rgba(139,92,246,.28); border-radius: 6px; padding: 5px 8px; }
+    .project-link { color: var(--accent); font-size: .88rem; font-weight: 700; margin-top: 20px; display: inline-flex; gap: 8px; align-items: center; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .skill-box { padding: 22px; border-radius: 13px; border: 1px solid var(--line); background: var(--panel); }
+    .skill-box h3 { font: 700 1rem Manrope; margin-bottom: 16px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill { border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; color: #c7d2e8; font-size: .82rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 25px; }
+    .info-card + .info-card { margin-top: 14px; }
+    .info-card h3 { font: 700 1.02rem Manrope; margin-bottom: 6px; }
+    .info-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .info-card .sub { color: var(--accent2); font-size: .82rem; margin-bottom: 9px; }
+    .achievement { display: flex; gap: 14px; align-items: flex-start; }
+    .check { color: var(--accent); font-size: 1.2rem; line-height: 1.3; }
+    .pub-link { color: var(--accent); font-size: .85rem; display: inline-block; margin-top: 9px; }
+    .contact { text-align: center; padding: 100px 0; }
+    .contact h2 { max-width: 680px; margin: 12px auto 18px; }
+    .contact p { color: var(--muted); max-width: 570px; margin: 0 auto; }
+    .contact .actions { justify-content: center; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .82rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .socials { display: flex; gap: 18px; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; gap: 40px; }
+      .hero-card { max-width: 560px; }
+      .section-head { display: block; } .section-intro { margin-top: 15px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .menu { display: block; }
+      .navlinks { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 24px; background: #121127; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .hero { padding-top: 64px; padding-bottom: 70px; }
+      h1 { font-size: clamp(3rem, 16vw, 4.3rem); }
+      section { padding: 68px 0; }
+      .project-grid, .skills-grid, .two-col { grid-template-columns: 1fr; }
+      .project { min-height: 280px; }
+      .quickfacts { gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">Sreeja<span>.</span></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+      <a href="#skills">Skills</a><a href="#highlights">Highlights</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">✦ SOFTWARE ENGINEER · CLOUD · FULL STACK</div>
+      <h1>Sreeja<br><span class="name">Devisetti.</span></h1>
+      <p class="hero-copy"><strong>Software Engineer</strong> with experience across full-stack development, site reliability engineering, and test automation. I enjoy building reliable applications, improving observability, and solving practical problems with technology.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:sreejadevisetti@gmail.com">Let's connect <span>↗</span></a>
+        <a class="btn secondary" href="#projects">Explore my work <span>↓</span></a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Introduction card">
+      <div class="terminal-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="terminal-label">sreeja.profile</span></div>
+      <div class="code">
+        <div><span class="dim">const</span> <span class="blue">developer</span> = {</div>
+        <div>&nbsp;&nbsp;name: <span class="green">"Sreeja Devisetti"</span>,</div>
+        <div>&nbsp;&nbsp;focus: [</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Full-stack development"</span>,</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Site reliability"</span>,</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Test automation"</span></div>
+        <div>&nbsp;&nbsp;],</div>
+        <div>&nbsp;&nbsp;cloud: <span class="green">"AWS"</span>,</div>
+        <div>&nbsp;&nbsp;alwaysLearning: <span class="blue">true</span></div>
+        <div>};</div>
+      </div>
+      <div class="quickfacts">
+        <div class="fact"><b>8.93</b><span>B.Tech CGPA / 10</span></div>
+        <div class="fact"><b>500+</b><span>Students reached</span></div>
+        <div class="fact"><b>2</b><span>Featured projects</span></div>
+        <div class="fact"><b>2022</b><span>SIH finalist</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">01 / About</div><h2>A little about me</h2></div>
+        <p class="section-intro">A curious engineer who enjoys connecting software development, reliability, and quality to create better digital experiences.</p>
+      </div>
+      <p class="hero-copy">I hold a Bachelor of Technology in Computer Science with a specialization in Artificial Intelligence and Machine Learning from Pragati Engineering College. At Tata Consultancy Services, I have worked across application development, monitoring and observability, and Selenium test automation. Beyond work, I have contributed to technical communities through student leadership, workshops, and research publications.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / Career</div><h2>Work experience</h2></div>
+        <p class="section-intro">Building, monitoring, and testing applications across different stages of the software lifecycle.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="date">JUL 2026 — PRESENT</div>
+          <div><h3>Automation Test Engineer</h3><div class="company">Tata Consultancy Services</div><p>Analyzed, debugged, and fixed defects in existing Selenium test scripts for the Classic application, improving the reliability and stability of the automation test suite.</p></div>
+        </article>
+        <article class="timeline-item">
+          <div class="date">NOV 2025 — JUN 2026</div>
+          <div><h3>Site Reliability Engineer</h3><div class="company">Tata Consultancy Services</div><p>Configured Kibana and Fortuna dashboards with monitoring and alerting mechanisms to improve application observability and proactively detect availability and latency issues.</p></div>
+        </article>
+        <article class="timeline-item">
+          <div class="date">NOV 2024 — OCT 2025</div>
+          <div><h3>Full Stack Engineer</h3><div class="company">Tata Consultancy Services</div><p>Developed and enhanced application components using Java and React.js to modernize and migrate USAA's automobile insurance web application for the US military.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">03 / Selected work</div><h2>Projects</h2></div>
+        <p class="section-intro">A selection of applications built to explore useful ideas and practical technologies.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-num">PROJECT 01</div>
+          <h3>Organic First</h3>
+          <p>An educational web application inspired by a Community Service Project in farms. It shares resources on organic farming techniques and sustainable practices, with an Azure Bot to respond to user queries.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Azure Static Web Apps</span><span class="tag">Azure Bot</span></div>
+          <a class="project-link" href="https://github.com/sreejadevisetti/Organic_First" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-num">PROJECT 02</div>
+          <h3>Netflix Clone</h3>
+          <p>A Netflix-inspired streaming platform clone featuring a responsive user interface and interactive features.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Redux</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">Firebase</span></div>
+          <a class="project-link" href="https://github.com/sreejadevisetti/Netflix_Clone" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">04 / Toolkit</div><h2>Skills & technologies</h2></div>
+        <p class="section-intro">Technologies and strengths listed in my resume.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box"><h3>Programming & backend</h3><div class="skill-list"><span class="skill">Java</span><span class="skill">Spring Boot</span><span class="skill">Python</span><span class="skill">SQL</span></div></div>
+        <div class="skill-box"><h3>Frontend & web</h3><div class="skill-list"><span class="skill">React.js</span><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span></div></div>
+        <div class="skill-box"><h3>Cloud & data</h3><div class="skill-list"><span class="skill">AWS</span><span class="skill">Machine Learning</span><span class="skill">Azure</span><span class="skill">MongoDB</span></div></div>
+        <div class="skill-box"><h3>Reliability & testing</h3><div class="skill-list"><span class="skill">Selenium</span><span class="skill">Kibana</span><span class="skill">Monitoring</span><span class="skill">Alerting</span></div></div>
+        <div class="skill-box"><h3>Professional strengths</h3><div class="skill-list"><span class="skill">Communication</span><span class="skill">Public Speaking</span><span class="skill">Adaptability</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">05 / Beyond the role</div><h2>Highlights & education</h2></div>
+        <p class="section-intro">Academic foundations, certification, research, and community leadership.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3 class="mono">Education</h3>
+          <article class="info-card"><h3>Pragati Engineering College</h3><div class="sub">2020 – 2024 · B.Tech, Computer Science with AI & ML</div><p>CGPA: 8.93 / 10</p></article>
+          <article class="info-card"><h3>Aditya Junior College</h3><div class="sub">2018 – 2020 · Board of Intermediate Education A.P.</div><p>Intermediate: 93.6%</p></article>
+          <article class="info-card"><h3>Akshara School</h3><div class="sub">2017 – 2018 · Central Board of Secondary Education</div><p>10th: 94.4%</p></article>
+          <h3 class="mono" style="margin-top:28px">Certification & achievement</h3>
+          <article class="info-card achievement"><span class="check">✦</span><div><h3>AWS Certified Cloud Practitioner</h3><p>Recertified in August 2026.</p></div></article>
+          <article class="info-card achievement"><span class="check">✦</span><div><h3>Smart India Hackathon 2022</h3><p>Selected as a finalist, collaborating as part of a 6-member team.</p></div></article>
+        </div>
+        <div>
+          <h3 class="mono">Publications</h3>
+          <article class="info-card"><h3>Applying Nature-Inspired Algorithms for Threat Modeling in Autonomous Vehicles</h3><p>Published in <em>Autonomous Vehicles Volume 1: Using Machine Intelligence</em>, Wiley-Scrivener Publishing, November 2022.</p><a class="pub-link" href="https://onlinelibrary.wiley.com/doi/10.1002/9781119871989.ch14" target="_blank" rel="noopener noreferrer">Read publication ↗</a></article>
+          <article class="info-card"><h3>Applying XAI for Smartcity Security and Privacy: Novel Perspectives</h3><p>AICTE-sponsored Online International Conference on Role of Artificial Intelligence and Sustainable Engineering in Driving Smart Cities, March 2022.</p></article>
+          <h3 class="mono" style="margin-top:28px">Leadership</h3>
+          <article class="info-card"><h3>Microsoft Learn Student Ambassador</h3><p>Facilitated webinars and coding challenges for 500 college students.</p></article>
+          <article class="info-card"><h3>Postman Student Leader</h3><p>Organized on-campus API workshops to spread awareness about APIs using Postman.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="eyebrow">06 / Get in touch</div>
+      <h2>Have an opportunity or an idea to discuss?</h2>
+      <p>I'm always happy to connect with fellow developers, learn about interesting projects, and explore new opportunities.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:sreejadevisetti@gmail.com">sreejadevisetti@gmail.com ↗</a>
+        <a class="btn secondary" href="https://linkedin.com/in/sreejadevisetti" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Sreeja Devisetti. Built with care.</span><div class="socials"><a href="mailto:sreejadevisetti@gmail.com">Email</a><a href="https://linkedin.com/in/sreejadevisetti" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/sreejadevisetti" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navlinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navlinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
